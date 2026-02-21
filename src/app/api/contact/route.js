@@ -1,21 +1,21 @@
-import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
 export async function POST(req) {
   try {
     const { name, email, subject, message } = await req.json();
 
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      service: "gmail",
       auth: {
-        user: 'devaveglobal@gmail.com',
-        pass: 'wrik tlgp hrvq vabw',
+        user: "info.devaveglobal@gmail.com",
+        pass: "hkoq wrwd xgxo chjg",
       },
     });
 
     const mailOptions = {
-      from: 'devaveglobal@gmail.com',
-      to: 'devaveglobal@gmail.com, mujeebumer751@gmail.com',
+      from: "devaveglobal@gmail.com",
+      to: "devaveglobal@gmail.com, mujeebumer751@gmail.com",
       subject: `Inquiry for Marco Antonio: ${subject}`,
       html: `
         <div style="font-family: sans-serif; padding: 20px; color: #333;">
@@ -32,9 +32,15 @@ export async function POST(req) {
 
     await transporter.sendMail(mailOptions);
 
-    return NextResponse.json({ message: 'Email sent successfully' }, { status: 200 });
+    return NextResponse.json(
+      { message: "Email sent successfully" },
+      { status: 200 },
+    );
   } catch (error) {
-    console.error('SMTP Error:', error);
-    return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
+    console.error("SMTP Error:", error);
+    return NextResponse.json(
+      { error: "Failed to send email" },
+      { status: 500 },
+    );
   }
 }
